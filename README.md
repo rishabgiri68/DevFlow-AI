@@ -290,16 +290,12 @@ Grafana automatically provisions:
 - **Datasource**: [grafana/provisioning/datasources/prometheus.yml](grafana/provisioning/datasources/prometheus.yml) pointing to `http://prometheus:9090`
 - **Dashboard**: [grafana/provisioning/dashboards/cloudops-ai-dashboard.json](grafana/provisioning/dashboards/cloudops-ai-dashboard.json) under folder **CloudOps AI**
 
-Included panels:
+Included sections and panels:
 
-1. Application Availability (`UP` / `DOWN`)
-2. Total API Requests
-3. Total HTTP Errors
-4. Total Predictions
-5. Requests per Second by Endpoint
-6. Response Latency (`p95` and average)
-7. HTTP Error Rate (`4xx` / `5xx`)
-8. Prediction Requests by Risk Category (`LOW`, `MEDIUM`, `HIGH`)
+- **Service Overview**: API Availability (`UP`/`DOWN`), ML Model Status (`READY`/`NOT READY`), Total API Requests, Total Predictions, HTTP Error Rate (`%`), and `/predict` p95 Latency (`ms`)
+- **HTTP Traffic & Latency**: Requests per Second by Endpoint, Response Latency (`p50`, `p95`, and average in `ms`), and HTTP Error Rate (`4xx` / `5xx`)
+- **ML Risk & Score Analytics**: Risk Category Share donut chart (`LOW`, `MEDIUM`, `HIGH`), Predictions per Minute by Risk Level, and Predicted Risk Score Trend (`Avg` & `p95`)
+- **Container Runtime Resources**: FastAPI Memory Usage (RSS) and FastAPI CPU Usage (`%`)
 
 ---
 
