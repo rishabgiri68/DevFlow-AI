@@ -378,18 +378,9 @@ curl http://localhost:8000/metrics
 
 ---
 
-## 17. Screenshots
 
-> Add real screenshots after running the stack locally and pushing to GitHub:
 
-- `[Placeholder: GitHub Actions CI/CD passing workflow with Trivy scan output]`
-- `[Placeholder: Prometheus Targets page showing cloudops-ai UP]`
-- `[Placeholder: Grafana CloudOps AI Observability Dashboard]`
-- `[Placeholder: FastAPI Swagger UI (/docs)]`
-
----
-
-## 18. Future Improvements
+## 17. Future Improvements
 
 - Persist and version trained model artifacts using MLflow or DVC
 - Add structured JSON logging and correlation IDs per request
