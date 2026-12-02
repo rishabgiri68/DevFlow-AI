@@ -1,4 +1,4 @@
-# CloudOps AI
+# DEVflow ai
 
 **CloudOps AI** is a production-style machine learning inference service built with FastAPI and scikit-learn, wrapped in a complete open-source DevOps, DevSecOps, and observability stack. It demonstrates how to containerize an ML API securely, automate testing and container vulnerability scanning in CI/CD, validate deployments with health checks, and monitor live service telemetry with Prometheus and Grafana.
 
