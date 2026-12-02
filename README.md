@@ -132,8 +132,8 @@ cloudops-ai/
 1. Clone the repository and move into the project directory:
 
    ```bash
-   git clone <your-repo-url>
-   cd cloudops-ai
+   git clone https://github.com/rishabgiri68/DevFlow-AI.git
+   cd DevFlow-AI
    ```
 
 2. Create a virtual environment and install dependencies:
