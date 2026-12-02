@@ -1,0 +1,78 @@
+name: CloudOps AI CI/CD
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  test-build-scan-validate:
+    name: Test, Build, Scan, and Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Pytest suite
+        run: pytest -v
+
+      - name: Build Docker image
+        run: docker build -t cloudops-ai:ci .
+
+      - name: Run Trivy vulnerability report (HIGH & CRITICAL)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: "cloudops-ai:ci"
+          format: "table"
+          exit-code: "0"
+          severity: "HIGH,CRITICAL"
+
+      - name: Enforce Trivy security gate (CRITICAL fixable vulnerabilities)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: "cloudops-ai:ci"
+          format: "table"
+          exit-code: "1"
+          ignore-unfixed: true
+          severity: "CRITICAL"
+
+      - name: Start container for deployment validation
+        run: |
+          docker run -d --name cloudops-ai-ci -p 8000:8000 cloudops-ai:ci
+
+      - name: Validate /health, /predict, and Docker HEALTHCHECK
+        run: |
+          python scripts/validate_deployment.py \
+            --url http://127.0.0.1:8000/health \
+            --predict-url http://127.0.0.1:8000/predict \
+            --timeout 45
+
+          for i in $(seq 1 15); do
+            STATUS=$(docker inspect --format='{{.State.Health.Status}}' cloudops-ai-ci)
+            echo "Docker health status: ${STATUS}"
+            if [ "${STATUS}" = "healthy" ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Docker container did not reach healthy state in time."
+          exit 1
+
+      - name: Print container logs and clean up
+        if: always()
+        run: |
+          docker logs cloudops-ai-ci || true
+          docker rm -f cloudops-ai-ci || true
