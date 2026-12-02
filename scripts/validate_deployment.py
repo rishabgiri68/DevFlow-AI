@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import sys
 import time
@@ -21,7 +22,13 @@ def check_health(health_url: str, timeout: float = 3.0) -> tuple[bool, str]:
             if data.get("status") != "healthy" or data.get("model_loaded") is not True:
                 return False, f"Unhealthy payload: {data}"
             return True, f"Healthy ({data})"
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+    except (
+        urllib.error.URLError,
+        http.client.HTTPException,
+        OSError,
+        TimeoutError,
+        json.JSONDecodeError,
+    ) as exc:
         return False, str(exc)
 
 
@@ -43,7 +50,13 @@ def check_predict(predict_url: str, timeout: float = 3.0) -> tuple[bool, str]:
             if data.get("risk") not in {"LOW", "MEDIUM", "HIGH"} or "score" not in data:
                 return False, f"Invalid prediction response: {data}"
             return True, f"Prediction smoke test passed ({data})"
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+    except (
+        urllib.error.URLError,
+        http.client.HTTPException,
+        OSError,
+        TimeoutError,
+        json.JSONDecodeError,
+    ) as exc:
         return False, str(exc)
 
 

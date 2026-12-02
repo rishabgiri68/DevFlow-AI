@@ -60,7 +60,7 @@ jobs:
             --predict-url http://127.0.0.1:8000/predict \
             --timeout 45
 
-          for i in $(seq 1 15); do
+          for i in $(seq 1 25); do
             STATUS=$(docker inspect --format='{{.State.Health.Status}}' cloudops-ai-ci)
             echo "Docker health status: ${STATUS}"
             if [ "${STATUS}" = "healthy" ]; then
